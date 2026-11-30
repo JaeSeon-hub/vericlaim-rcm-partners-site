@@ -41,6 +41,7 @@ const CO_FOUNDERS = [
   {
     name: 'Jayson Abrio',
     initials: 'JA',
+    image: "/team/jayson.jpg", // Add this line for each co-founder
     role: 'Co-Founder • Business Lead & Client Relations',
     experience: '6+ Yrs US Healthcare & RCM Leadership',
     strength:
@@ -51,6 +52,7 @@ const CO_FOUNDERS = [
   {
     name: 'Pamela Capia',
     initials: 'PC',
+    image: "/team/pamela.jpg", // Add this line for each co-founder
     role: 'Co-Founder • Eligibility & Training Lead',
     experience: '14+ Yrs US Payer, Optum PBM & Billing',
     strength:
@@ -61,6 +63,7 @@ const CO_FOUNDERS = [
   {
     name: 'Jhan Raphael Libay',
     initials: 'JL',
+    image: "/team/jhan.jpg", // Add this line for each co-founder
     role: 'Co-Founder • Operations & Quality Lead',
     experience: 'Healthcare SME & Quality Assurance',
     strength:
@@ -71,6 +74,7 @@ const CO_FOUNDERS = [
   {
     name: 'Mark Aguilar',
     initials: 'MA',
+    image: "/team/mark.jpg", // Add this line for each co-founder
     role: 'Co-Founder • Claims & Reconciliation Lead',
     experience: 'US Medical Claims & Payment Posting',
     strength:
@@ -81,6 +85,7 @@ const CO_FOUNDERS = [
   {
     name: 'Ray Rendel Serrano',
     initials: 'RS',
+    image: "/team/ray.jpg", // Add this line for each co-founder
     role: 'Co-Founder • Claims Processing & Denial Lead',
     experience: 'Claims Execution & CARC Denial Disputes',
     strength:
@@ -539,13 +544,21 @@ export default function App() {
                     className="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-[#071318]/90 px-3 py-2"
                   >
                     <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                      className={`w-8 h-8 rounded-full overflow-hidden flex items-center justify-center text-xs font-bold shrink-0 ${
                         founder.accent === 'amber'
                           ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
                           : 'bg-teal-400/20 text-teal-300 border border-teal-400/40'
                       }`}
                     >
-                      {founder.initials}
+                      {founder.image ? (
+  <img
+    src={founder.image}
+    alt={founder.name}
+    className="w-full h-full object-cover"
+  />
+) : (
+  founder.initials
+)}
                     </div>
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-white truncate">
@@ -829,7 +842,7 @@ export default function App() {
             {CO_FOUNDERS.map((founder) => (
               <div
                 key={founder.name}
-                className="rounded-2xl border border-slate-800 bg-[#091A21]/90 hover:border-teal-400/40 p-6 flex flex-col justify-between transition"
+                className="rounded-2xl overflow-hidden border border-slate-800 bg-[#091A21]/90 hover:border-teal-400/40 p-6 flex flex-col justify-between transition"
               >
                 <div>
                   <div className="flex items-center gap-3.5 mb-4">
@@ -840,7 +853,15 @@ export default function App() {
                           : 'bg-gradient-to-br from-teal-400/25 to-teal-600/10 text-teal-300 border border-teal-400/40'
                       }`}
                     >
-                      {founder.initials}
+                      {founder.image ? (
+  <img
+    src={founder.image}
+    alt={founder.name}
+    className="w-full h-full object-cover"
+  />
+) : (
+  founder.initials
+)}
                     </div>
                     <div>
                       <h3 className="text-base font-extrabold text-white">
