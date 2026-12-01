@@ -44,6 +44,12 @@ const COMPANY = {
   email: 'partnerships@vericlaimrcm.com',
 };
 
+// Replace with your live Web3Forms access key once created
+const WEB3FORMS_ACCESS_KEY = '2fba53a0-49df-49e0-a7cc-168ce669088e';
+
+// Optional: Paste your Cal.com or Calendly URL later (leave '' to hide until ready)
+const CALENDAR_BOOKING_URL = '';
+
 const createExecutivePortraitDataUri = (initials, suitColor, bgAccent) => {
   const svg = `
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
@@ -372,6 +378,8 @@ export default function App() {
     notes: '',
   });
   const [auditSubmitted, setAuditSubmitted] = useState(false);
+  const [isSubmittingAudit, setIsSubmittingAudit] = useState(false);
+  const [auditError, setAuditError] = useState('');
 
   const selectedPod = PRICING_PLANS[selectedPodIndex];
   const selectedFounder =
@@ -427,6 +435,7 @@ export default function App() {
         preferredPlan: contextLabel,
       }));
     }
+    setAuditError('');
     if (selectedFounderIndex !== null) {
       closeFounderModal();
     }
@@ -437,9 +446,72 @@ export default function App() {
     }, 120);
   };
 
-  const handleAuditSubmit = (e) => {
+  const handleAuditSubmit = async (e) => {
     e.preventDefault();
-    setAuditSubmitted(true);
+    setAuditError('');
+
+    if (
+      !WEB3FORMS_ACCESS_KEY ||
+      WEB3FORMS_ACCESS_KEY === '2fba53a0-49df-49e0-a7cc-168ce669088e'
+    ) {
+      setAuditError(
+        `Form endpoint is not configured yet—please email ${COMPANY.email} directly.`
+      );
+      return;
+    }
+
+    setIsSubmittingAudit(true);
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New VeriClaim RCM Audit: ${auditForm.clinicName}`,
+          from_name: `${COMPANY.name} ${COMPANY.subname} Web Audit`,
+          contact_name: auditForm.fullName,
+          clinic_or_agency: auditForm.clinicName,
+          replyto: auditForm.workEmail,
+          ehr_or_clearinghouse: auditForm.ehrSystem || 'Not specified',
+          monthly_claim_volume: auditForm.monthlyVolume,
+          selected_focus: auditForm.preferredPlan,
+          bottlenecks_and_notes: auditForm.notes || 'None provided',
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Submission failed');
+      }
+
+      setAuditSubmitted(true);
+    } catch (err) {
+      setAuditError(
+        `Unable to send automatically right now—please email ${COMPANY.email} directly.`
+      );
+    } finally {
+      setIsSubmittingAudit(false);
+    }
+  };
+
+  const resetAuditForm = () => {
+    setAuditSubmitted(false);
+    setAuditError('');
+    setAuditForm({
+      fullName: '',
+      clinicName: '',
+      workEmail: '',
+      ehrSystem: '',
+      monthlyVolume: '500 – 2,000 Claims / Mo',
+      preferredPlan: selectedPod
+        ? `${selectedPod.name} (${selectedPod.price})`
+        : 'Full-Cycle Clinic RCM Pod ($3,400)',
+      notes: '',
+    });
   };
 
   return (
@@ -944,7 +1016,6 @@ export default function App() {
             })}
           </div>
 
-          {/* Active Pod Selection Summary Bar */}
           {selectedPod && (
             <div className="mt-6 rounded-2xl bg-[#172D4D]/80 border border-[#B58A45]/40 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
@@ -1204,9 +1275,9 @@ export default function App() {
                 Uncover Hidden Claim Leakage &amp; Payroll Savings.
               </h2>
               <p className="text-sm sm:text-base text-[#C5C9D3] leading-relaxed">
-                Share your current EHR setup and billing pain points. Our five co-founders
-                will prepare a tailored RCM workflow &amp; cost-savings roadmap within one
-                business day.
+                Share your current EHR setup and billing pain points. Our co-founders will
+                review your request and prepare a tailored RCM workflow &amp; cost-savings
+                roadmap within one business day.
               </p>
 
               <div className="space-y-3 pt-2">
@@ -1236,6 +1307,21 @@ export default function App() {
                   </div>
                 </div>
               </div>
+
+              {CALENDAR_BOOKING_URL && (
+                <div className="pt-2">
+                  <a
+                    href={CALENDAR_BOOKING_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#172D4D] hover:bg-[#1E3961] border border-[#B58A45]/55 text-[#DFB874] text-xs sm:text-sm font-bold transition-all"
+                  >
+                    <Calendar className="w-4 h-4" />
+                    <span>Prefer a Live Slot? Open Discovery Calendar</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              )}
             </div>
 
             <div className="lg:col-span-7">
@@ -1251,19 +1337,34 @@ export default function App() {
                     <p className="text-sm text-[#C5C9D3] max-w-md mx-auto leading-relaxed">
                       Thank you,{' '}
                       <strong className="text-[#F4F1EA]">{auditForm.fullName}</strong>!
-                      Jayson Abrio and our Co-Founder team have logged your request for{' '}
+                      Your audit request for{' '}
                       <strong className="text-[#DFB874]">{auditForm.clinicName}</strong>{' '}
-                      ({auditForm.preferredPlan}) and will reach out to{' '}
+                      ({auditForm.preferredPlan}) has been sent, and our team will reach
+                      out to{' '}
                       <strong className="text-[#F4F1EA]">{auditForm.workEmail}</strong>{' '}
-                      within 4 US business hours.
+                      within 1 business day.
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => setAuditSubmitted(false)}
-                      className="px-5 py-2.5 rounded-xl bg-[#0B1626] border border-[#27446E] text-xs font-semibold text-[#DFB874] hover:border-[#B58A45] cursor-pointer"
-                    >
-                      Submit Another Inquiry
-                    </button>
+                    <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                      {CALENDAR_BOOKING_URL && (
+                        <a
+                          href={CALENDAR_BOOKING_URL}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="px-5 py-2.5 rounded-xl bg-[#B58A45] hover:bg-[#C89B52] text-[#0B1626] text-xs font-bold inline-flex items-center gap-2"
+                        >
+                          <Calendar className="w-3.5 h-3.5" />
+                          <span>Pick a Call Time Now</span>
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={resetAuditForm}
+                        className="px-5 py-2.5 rounded-xl bg-[#0B1626] border border-[#27446E] text-xs font-semibold text-[#DFB874] hover:border-[#B58A45] cursor-pointer"
+                      >
+                        Submit Another Inquiry
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleAuditSubmit} className="space-y-4">
@@ -1383,12 +1484,26 @@ export default function App() {
                       />
                     </div>
 
+                    {auditError && (
+                      <div
+                        role="alert"
+                        className="rounded-xl bg-[#0B1626] border border-[#B58A45]/70 px-4 py-3 text-xs text-[#DFB874]"
+                      >
+                        {auditError}
+                      </div>
+                    )}
+
                     <button
                       type="submit"
-                      className="w-full py-3.5 px-6 rounded-xl bg-[#B58A45] hover:bg-[#C89B52] text-[#0B1626] font-extrabold text-sm sm:text-base shadow-xl shadow-[#B58A45]/20 inline-flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 cursor-pointer"
+                      disabled={isSubmittingAudit}
+                      className="w-full py-3.5 px-6 rounded-xl bg-[#B58A45] hover:bg-[#C89B52] disabled:opacity-60 disabled:cursor-not-allowed text-[#0B1626] font-extrabold text-sm sm:text-base shadow-xl shadow-[#B58A45]/20 inline-flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5 cursor-pointer"
                     >
                       <Calendar className="w-4 h-4" />
-                      <span>Schedule My Free RCM Audit</span>
+                      <span>
+                        {isSubmittingAudit
+                          ? 'Sending Audit Request...'
+                          : 'Schedule My Free RCM Audit'}
+                      </span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </form>
