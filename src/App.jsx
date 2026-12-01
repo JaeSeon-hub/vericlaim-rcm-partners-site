@@ -48,7 +48,8 @@ const COMPANY = {
 const WEB3FORMS_ACCESS_KEY = '2fba53a0-49df-49e0-a7cc-168ce669088e';
 
 // Optional: Paste your Cal.com or Calendly URL later (leave '' to hide until ready)
-const CALENDAR_BOOKING_URL = '';
+// Live Cal.com discovery & audit booking link
+const CALENDAR_BOOKING_URL = 'https://cal.com/vericlaim-partners/rcm-audit';
 
 const createExecutivePortraitDataUri = (initials, suitColor, bgAccent) => {
   const svg = `
