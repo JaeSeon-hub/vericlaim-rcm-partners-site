@@ -44,12 +44,6 @@ const COMPANY = {
   email: 'partnerships@vericlaimrcm.com',
 };
 
-/**
- * Custom Executive Portrait SVG Generator (Data URI)
- * Ensures crisp edge-to-edge rendering inside rounded squares in Preview mode,
- * while seamlessly supporting `/team/*.jpg` real photos in StackBlitz/Vercel
- * with automatic `onError` fallback!
- */
 const createExecutivePortraitDataUri = (initials, suitColor, bgAccent) => {
   const svg = `
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
@@ -66,14 +60,10 @@ const createExecutivePortraitDataUri = (initials, suitColor, bgAccent) => {
     </defs>
     <rect width="240" height="240" fill="url(#bgGrad)"/>
     <circle cx="195" cy="45" r="75" fill="url(#goldRim)"/>
-    <!-- Subtle executive silhouette shoulders -->
     <path d="M36 240 C36 186, 74 166, 120 166 C166 166, 204 186, 204 240 Z" fill="${suitColor}" opacity="0.92"/>
-    <!-- Collar / Tie accent -->
     <polygon points="106,168 120,198 134,168" fill="#F4F1EA" opacity="0.9"/>
     <polygon points="116,178 120,218 124,178" fill="#B58A45"/>
-    <!-- Head circle -->
     <circle cx="120" cy="102" r="42" fill="#E6CCB2"/>
-    <!-- Initials Monogram Badge Overlay -->
     <rect x="78" y="76" width="84" height="52" rx="14" fill="#0B1626" fill-opacity="0.82" stroke="#B58A45" stroke-width="2"/>
     <text x="120" y="109" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="26" fill="#F4F1EA" letter-spacing="1.5">${initials}</text>
   </svg>`;
@@ -91,6 +81,7 @@ const CO_FOUNDERS = [
     role: 'Co-Founder • Business Lead & Client Relations',
     shortRole: 'Business & Client Lead',
     badge: '6+ Yrs US Healthcare & RCM Leadership',
+    signatureEdge: 'Direct partner governance, clear SLAs, and executive KPI reporting',
     shortBio:
       'Team Lead & SME across US Healthcare Provider RCM, end-to-end claims ownership, client onboarding, and account strategy.',
     extendedBio:
@@ -120,6 +111,7 @@ const CO_FOUNDERS = [
     role: 'Co-Founder • Eligibility & Training Lead',
     shortRole: 'Eligibility & Training Lead',
     badge: '14+ Yrs US Payer, Optum PBM & Billing',
+    signatureEdge: 'Pre-visit VOB & auth precision that stops front-end denials early',
     shortBio:
       'Former Optum internal trainer & senior medical biller specializing in eligibility verification, prior auths, and specialist onboarding.',
     extendedBio:
@@ -149,6 +141,7 @@ const CO_FOUNDERS = [
     role: 'Co-Founder • Operations & Quality Lead',
     shortRole: 'Operations & QA Lead',
     badge: 'Healthcare SME & Quality Assurance',
+    signatureEdge: 'Dual-layer QA audits and SOP redundancy for uninterrupted daily billing',
     shortBio:
       'Leads internal QA audits, complex claim escalations, SOP documentation, and first-pass accuracy controls across all client pods.',
     extendedBio:
@@ -178,6 +171,7 @@ const CO_FOUNDERS = [
     role: 'Co-Founder • Claims & Reconciliation Lead',
     shortRole: 'Claims & ERA Lead',
     badge: 'US Medical Claims & Payment Posting',
+    signatureEdge: 'Clean 837 scrubbing and penny-accurate 835 ERA/EOB ledger balancing',
     shortBio:
       'Specializes in clean claim scrubbing, EOB/ERA payment posting, ledger reconciliation, and payer variance resolution.',
     extendedBio:
@@ -207,6 +201,7 @@ const CO_FOUNDERS = [
     role: 'Co-Founder • Claims Processing & Denial Lead',
     shortRole: 'Claims & Denial Lead',
     badge: 'Claims Execution & CARC Denial Disputes',
+    signatureEdge: 'Fast CARC/RARC appeals and 30/60/90+ AR recovery to unlock cash flow',
     shortBio:
       'Drives first-time-right claim submission, denial root-cause appeals, and rapid payer follow-up to accelerate reimbursements.',
     extendedBio:
@@ -279,8 +274,11 @@ const PRICING_PLANS = [
     name: 'Single-Seat RCM Retainer',
     price: '$1,850',
     unit: '/ month flat retainer',
-    subtitle: 'Ideal for solo practitioners & growing specialty clinics needing dedicated daily coverage.',
+    subtitle:
+      'Ideal for solo practitioners & growing specialty clinics needing dedicated daily coverage.',
     badgeLabel: 'SELECTED POD',
+    summaryNote:
+      'Best fit when you need a dedicated senior specialist on VOB, prior auths, or claims/AR with built-in co-founder QA.',
     features: [
       '1 Dedicated Full-Time Senior RCM Specialist (160 hrs/mo)',
       'Cross-trained backup coverage (Zero sick-day gaps)',
@@ -295,8 +293,11 @@ const PRICING_PLANS = [
     name: 'Full-Cycle Clinic RCM Pod',
     price: '$3,400',
     unit: '/ month • 2 Specialists + QA Lead',
-    subtitle: 'Complete pre-visit to payment-posting operations led directly by our Co-Founder team.',
+    subtitle:
+      'Complete pre-visit to payment-posting operations led directly by our Co-Founder team.',
     badgeLabel: 'RECOMMENDED POD',
+    summaryNote:
+      'Our flagship turnkey pod pairing front-end VOB/auth and back-end claims/AR with bi-weekly co-founder revenue reviews.',
     features: [
       '2 Dedicated Specialists (Front-End VOB/Auth + Back-End Claims/AR)',
       '98.4%+ Clean Claim scrubbing & daily electronic submission',
@@ -311,8 +312,11 @@ const PRICING_PLANS = [
     name: 'Enterprise & White-Label Pods',
     price: 'Custom',
     unit: '/ multi-seat pod architecture',
-    subtitle: 'Scalable white-label back-office pods for multi-location groups & US medical billing companies.',
+    subtitle:
+      'Scalable white-label back-office pods for multi-location groups & US medical billing companies.',
     badgeLabel: 'SELECTED POD',
+    summaryNote:
+      'Tailored multi-seat pod architecture with dedicated team leads, legacy AR cleanup, and custom SLA commitments.',
     features: [
       'Custom 3–10+ specialist pod with dedicated Team Lead',
       'Legacy 90–180+ day AR cleanup & EHR migration support',
@@ -324,11 +328,6 @@ const PRICING_PLANS = [
   },
 ];
 
-/**
- * Reusable Cleanly-Fitted Co-Founder Avatar Component
- * Prevents white corner bleed, preserves forehead/top-of-head framing (`object-top`),
- * and automatically falls back if `/team/*.jpg` is unavailable in preview environments.
- */
 function FounderAvatar({
   founder,
   sizeClass = 'w-16 h-16 rounded-2xl',
@@ -358,15 +357,11 @@ function FounderAvatar({
 }
 
 export default function App() {
-  // Active selected pricing pod index (defaults to 1 = middle Full-Cycle Clinic RCM Pod)
   const [selectedPodIndex, setSelectedPodIndex] = useState(1);
-
-  // Active Co-Founder index for the interactive popup modal (null = closed)
   const [selectedFounderIndex, setSelectedFounderIndex] = useState(null);
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Free RCM Audit Lead Capture Form State
   const [auditForm, setAuditForm] = useState({
     fullName: '',
     clinicName: '',
@@ -378,10 +373,10 @@ export default function App() {
   });
   const [auditSubmitted, setAuditSubmitted] = useState(false);
 
+  const selectedPod = PRICING_PLANS[selectedPodIndex];
   const selectedFounder =
     selectedFounderIndex !== null ? CO_FOUNDERS[selectedFounderIndex] : null;
 
-  // Open Co-Founder Modal with smooth entrance animation
   const openFounderModal = useCallback((index) => {
     setSelectedFounderIndex(index);
     requestAnimationFrame(() => {
@@ -389,7 +384,6 @@ export default function App() {
     });
   }, []);
 
-  // Close Co-Founder Modal cleanly
   const closeFounderModal = useCallback(() => {
     setIsModalVisible(false);
     setTimeout(() => {
@@ -397,7 +391,6 @@ export default function App() {
     }, 200);
   }, []);
 
-  // Navigate Previous / Next Co-Founder inside modal
   const showPrevFounder = useCallback(() => {
     setSelectedFounderIndex((prev) =>
       prev === null ? 0 : (prev - 1 + CO_FOUNDERS.length) % CO_FOUNDERS.length
@@ -410,7 +403,6 @@ export default function App() {
     );
   }, []);
 
-  // Keyboard navigation (ESC to close, Left/Right arrows to cycle co-founders)
   useEffect(() => {
     if (selectedFounderIndex === null) return;
 
@@ -428,7 +420,6 @@ export default function App() {
     };
   }, [selectedFounderIndex, closeFounderModal, showPrevFounder, showNextFounder]);
 
-  // Smooth scroll to Audit section and pre-fill co-founder or plan context
   const scrollToAuditWithContext = (contextLabel) => {
     if (contextLabel) {
       setAuditForm((prev) => ({
@@ -456,9 +447,8 @@ export default function App() {
       {/* =====================================================================
           STICKY EXECUTIVE NAVIGATION BAR
           ===================================================================== */}
-      <header className="sticky top-0 z-40 bg-[#0B1626]/90 backdrop-blur-md border-b border-[#27446E]/80">
+      <header className="sticky top-0 z-40 bg-[#0B1626]/92 backdrop-blur-md border-b border-[#27446E]/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-          {/* Brand Logo */}
           <a href="#top" className="flex items-center gap-3 group">
             <div className="w-11 h-11 rounded-full bg-[#172D4D] border-2 border-[#B58A45] flex items-center justify-center font-extrabold text-sm tracking-wider text-[#F4F1EA] shadow-md group-hover:bg-[#B58A45] group-hover:text-[#0B1626] transition-colors">
               VC
@@ -473,7 +463,6 @@ export default function App() {
             </div>
           </a>
 
-          {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#C5C9D3]">
             <a href="#services" className="hover:text-[#DFB874] transition-colors">
               Services
@@ -489,7 +478,6 @@ export default function App() {
             </a>
           </nav>
 
-          {/* Primary Gold CTA + Mobile Menu Toggle */}
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -511,7 +499,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Mobile Dropdown Navigation */}
         {mobileMenuOpen && (
           <div className="md:hidden bg-[#0E1C30] border-b border-[#27446E] px-4 pt-3 pb-5 space-y-3">
             <a
@@ -559,62 +546,60 @@ export default function App() {
           ===================================================================== */}
       <section
         id="top"
-        className="relative pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-hidden"
+        className="relative pt-10 pb-16 lg:pt-14 lg:pb-22 overflow-hidden"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 76% 22%, rgba(181, 138, 69, 0.14), transparent 52%), radial-gradient(circle at 18% 12%, rgba(23, 45, 77, 0.75), transparent 48%)',
+            'radial-gradient(circle at 78% 20%, rgba(181, 138, 69, 0.16), transparent 48%), radial-gradient(circle at 15% 10%, rgba(23, 45, 77, 0.8), transparent 45%)',
         }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Column: Executive Value Proposition */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#172D4D]/90 border border-[#B58A45]/45 text-[11px] font-mono uppercase tracking-wider text-[#DFB874]">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#172D4D] border border-[#B58A45]/50 text-[11px] font-mono uppercase tracking-wider text-[#DFB874]">
                 <span className="w-2 h-2 rounded-full bg-[#DFB874] animate-pulse" />
-                <span>AVAILABLE FOR US CLINIC &amp; BILLING PARTNERSHIPS</span>
+                <span>NOW ONBOARDING US CLINICS &amp; BILLING PARTNERS</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-[#F4F1EA]">
-                Accelerating US Practice{' '}
-                <span className="italic font-serif font-normal text-[#DFB874]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.08] text-[#F4F1EA]">
+                Accelerating US{' '}
+                <span className="italic font-serif font-normal text-[#DFB874] whitespace-nowrap">
                   Revenue Cycles
                 </span>{' '}
-                with Veteran RCM Specialists.
+                with Veteran RCM Pods.
               </h1>
 
-              <p className="text-base sm:text-lg leading-relaxed text-[#C5C9D3] max-w-2xl">
+              <p className="text-base sm:text-[17px] leading-relaxed text-[#C5C9D3] max-w-2xl">
                 Co-founded by{' '}
                 <strong className="text-[#F4F1EA] font-semibold">
-                  five seasoned US healthcare operations specialists
+                  five veteran US healthcare RCM specialists
                 </strong>{' '}
                 with{' '}
                 <strong className="text-[#DFB874] font-semibold">
                   25+ years of combined experience
                 </strong>{' '}
-                across eligibility verification, prior authorizations, clean claim
-                submission, denial appeals, and ERA payment posting.
+                across eligibility, prior authorizations, clean claims, denial appeals,
+                and 835 ERA payment posting.
               </p>
 
-              {/* Hero CTAs */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <button
                   type="button"
                   onClick={() => scrollToAuditWithContext('Complimentary 48-Hr RCM Audit')}
-                  className="px-7 py-3.5 rounded-full bg-[#B58A45] hover:bg-[#C89B52] text-[#0B1626] font-bold text-sm sm:text-base shadow-xl shadow-[#B58A45]/20 inline-flex items-center gap-2.5 transition-all hover:-translate-y-0.5 cursor-pointer"
+                  className="px-6 py-3.5 rounded-full bg-[#B58A45] hover:bg-[#C89B52] text-[#0B1626] font-bold text-sm sm:text-base shadow-xl shadow-[#B58A45]/20 inline-flex items-center gap-2 transition-all hover:-translate-y-0.5 cursor-pointer"
                 >
                   <span>Schedule Free RCM Audit</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
+
                 <a
                   href="#pricing"
-                  className="px-7 py-3.5 rounded-full bg-[#172D4D] hover:bg-[#1E3961] text-[#F4F1EA] border border-[#27446E] hover:border-[#B58A45]/60 font-semibold text-sm sm:text-base transition-all"
+                  className="px-6 py-3.5 rounded-full bg-[#172D4D] hover:bg-[#1E3961] text-[#F4F1EA] border border-[#27446E] hover:border-[#B58A45]/60 font-semibold text-sm sm:text-base transition-all"
                 >
                   View Retainer Plans
                 </a>
               </div>
 
-              {/* 3 Executive KPI Callouts */}
-              <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-[#27446E]/80 max-w-xl">
+              <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-5 border-t border-[#27446E]/80 max-w-xl">
                 <div>
                   <div className="text-2xl sm:text-3xl font-extrabold text-[#DFB874]">
                     25+ Yrs
@@ -640,28 +625,33 @@ export default function App() {
                   </div>
                 </div>
               </div>
+
+              <div className="pt-1 flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#9AA6B8]">
+                <span className="text-[#DFB874] uppercase tracking-wider">
+                  EHR &amp; Clearinghouse Ready:
+                </span>
+                <span>Athenahealth • Tebra • eCW • AdvancedMD • Availity • Waystar</span>
+              </div>
             </div>
 
-            {/* Right Column: Live Operations Scorecard Widget */}
+            {/* Right Column: Balanced Executive Scorecard */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl bg-[#172D4D] border border-[#27446E] p-5 sm:p-7 shadow-2xl shadow-black/50 space-y-5">
-                {/* Window Chrome */}
-                <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#27446E]">
+              <div className="rounded-3xl bg-[#172D4D] border border-[#27446E] p-5 sm:p-6 shadow-2xl shadow-black/50 space-y-4">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#27446E]">
                   <div className="flex items-center gap-1.5">
-                    <span className="w-3 h-3 rounded-full bg-[#B58A45]" />
-                    <span className="w-3 h-3 rounded-full bg-[#DFB874]/70" />
-                    <span className="w-3 h-3 rounded-full bg-[#27446E]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#B58A45]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#DFB874]/70" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#27446E]" />
                   </div>
-                  <span className="font-mono text-[11px] sm:text-xs text-[#C5C9D3] truncate">
+                  <span className="font-mono text-[11px] text-[#C5C9D3] truncate">
                     rcm-operations-scorecard.live
                   </span>
-                  <span className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#0B1626] border border-[#B58A45]/45 text-[#DFB874] font-semibold shrink-0">
-                    EST / PST SYNCED
+                  <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-[#0B1626] border border-[#B58A45]/45 text-[#DFB874] font-semibold shrink-0">
+                    US TIMEZONE SYNC
                   </span>
                 </div>
 
-                {/* First-Pass Claim Acceptance Progress */}
-                <div className="rounded-2xl bg-[#0E1C30] border border-[#27446E] p-4 space-y-3.5">
+                <div className="rounded-2xl bg-[#0E1C30] border border-[#27446E] p-4 space-y-3">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-medium text-[#C5C9D3]">
                       First-Pass Claim Acceptance
@@ -680,13 +670,13 @@ export default function App() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-3 gap-2.5 pt-1">
+                  <div className="grid grid-cols-3 gap-2 pt-1">
                     <div className="rounded-xl bg-[#172D4D] border border-[#27446E] p-2.5 text-center">
                       <div className="text-xs sm:text-sm font-bold text-[#F4F1EA]">
                         &lt; 24 hrs
                       </div>
                       <div className="text-[10px] text-[#9AA6B8] mt-0.5 leading-tight">
-                        Eligibility Turnaround
+                        VOB Turnaround
                       </div>
                     </div>
                     <div className="rounded-xl bg-[#172D4D] border border-[#27446E] p-2.5 text-center">
@@ -708,8 +698,7 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Bottom Two Metric Cards */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-2 gap-3.5">
                   <div className="rounded-2xl bg-[#0E1C30] border border-[#B58A45]/45 p-4">
                     <div className="text-2xl sm:text-3xl font-extrabold text-[#DFB874]">
                       98.4%
@@ -718,19 +707,21 @@ export default function App() {
                       Clean Claim Rate
                     </div>
                     <p className="text-[11px] text-[#9AA6B8] mt-1 leading-relaxed">
-                      Pre-submission modifier &amp; payer scrubbing
+                      Pre-submission modifier &amp; CARC/payer scrubbing
                     </p>
                   </div>
 
-                  <div className="rounded-2xl bg-[#0E1C30] border border-[#27446E] p-4">
-                    <div className="w-8 h-8 rounded-lg bg-[#172D4D] border border-[#B58A45]/45 flex items-center justify-center text-[#DFB874] mb-2">
-                      <ShieldCheck className="w-4 h-4" />
+                  <div className="rounded-2xl bg-[#0E1C30] border border-[#27446E] p-4 flex flex-col justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-7 h-7 rounded-lg bg-[#172D4D] border border-[#B58A45]/45 flex items-center justify-center text-[#DFB874] shrink-0">
+                        <ShieldCheck className="w-4 h-4" />
+                      </div>
+                      <div className="text-xs font-bold text-[#F4F1EA] leading-tight">
+                        HIPAA &amp; BAA Ready
+                      </div>
                     </div>
-                    <div className="text-xs font-bold text-[#F4F1EA]">
-                      HIPAA &amp; BAA Certified
-                    </div>
-                    <p className="text-[11px] text-[#9AA6B8] mt-1 leading-relaxed">
-                      Encrypted Workspace, VPN &amp; audit trails
+                    <p className="text-[11px] text-[#9AA6B8] mt-2 leading-relaxed">
+                      Zero local PHI downloads, encrypted VDI &amp; full audit logs
                     </p>
                   </div>
                 </div>
@@ -740,7 +731,6 @@ export default function App() {
 
           {/* =================================================================
               HERO INTERACTIVE FOUNDING TEAM BAR
-              Clicking ANY co-founder pill opens their full Executive Modal!
               ================================================================= */}
           <div className="mt-14 rounded-2xl bg-[#172D4D]/95 border border-[#27446E] p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4 shadow-xl">
             <div className="shrink-0">
@@ -863,7 +853,8 @@ export default function App() {
             <p className="text-sm sm:text-base text-[#C5C9D3] mt-3">
               Traditional US billing agencies take 6%–8% of your collections. Our flat
               monthly specialist retainers save clinics up to 68% vs. in-house payroll
-              taxes, benefits, and turnover. Click any pod to compare or select.
+              taxes, benefits, and turnover. Click any pod card to highlight it and sync
+              your audit inquiry.
             </p>
           </div>
 
@@ -952,6 +943,30 @@ export default function App() {
               );
             })}
           </div>
+
+          {/* Active Pod Selection Summary Bar */}
+          {selectedPod && (
+            <div className="mt-6 rounded-2xl bg-[#172D4D]/80 border border-[#B58A45]/40 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[#DFB874]">
+                  ACTIVE POD FOCUS: {selectedPod.name} ({selectedPod.price})
+                </div>
+                <p className="text-xs sm:text-sm text-[#C5C9D3]">
+                  {selectedPod.summaryNote}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  scrollToAuditWithContext(`${selectedPod.name} (${selectedPod.price})`)
+                }
+                className="px-4 py-2.5 rounded-xl bg-[#B58A45]/15 hover:bg-[#B58A45] text-[#DFB874] hover:text-[#0B1626] border border-[#B58A45]/50 text-xs font-bold inline-flex items-center justify-center gap-2 transition-all shrink-0 cursor-pointer"
+              >
+                <span>Use This Pod in Audit Form</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
@@ -1085,7 +1100,6 @@ export default function App() {
                 className="group rounded-2xl bg-[#172D4D] border border-[#27446E] hover:border-[#B58A45] p-6 flex flex-col justify-between space-y-5 transition-all duration-250 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-[#B58A45]/15 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#B58A45]"
               >
                 <div className="space-y-4">
-                  {/* Cleanly Fitted 64x64 Rounded-2xl Portrait + Name & Title */}
                   <div className="flex items-center gap-4">
                     <FounderAvatar
                       founder={founder}
@@ -1093,35 +1107,29 @@ export default function App() {
                       borderClass="border-2 border-[#B58A45]/45 group-hover:border-[#DFB874]"
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-lg font-extrabold text-[#F4F1EA] group-hover:text-[#DFB874] truncate transition-colors">
-                          {founder.name}
-                        </h3>
-                      </div>
+                      <h3 className="text-lg font-extrabold text-[#F4F1EA] group-hover:text-[#DFB874] truncate transition-colors">
+                        {founder.name}
+                      </h3>
                       <div className="text-xs font-semibold text-[#DFB874] leading-snug mt-0.5">
                         {founder.role}
                       </div>
                     </div>
                   </div>
 
-                  {/* Experience Pill in Antique Gold */}
                   <div className="inline-block px-3 py-1 rounded-lg bg-[#0B1626] border border-[#B58A45]/40 text-[11px] font-mono text-[#DFB874]">
                     {founder.badge}
                   </div>
 
-                  {/* Concise Summary */}
                   <p className="text-sm text-[#C5C9D3] leading-relaxed">
                     {founder.shortBio}
                   </p>
 
-                  {/* Subtle Interactive Cue */}
                   <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#DFB874] group-hover:translate-x-1 transition-transform">
                     <Eye className="w-3.5 h-3.5" />
                     <span>Click to view full RCM profile &amp; specialties →</span>
                   </div>
                 </div>
 
-                {/* Card Footer: Direct Portfolio Link OR Verified Co-Founder Status */}
                 <div className="pt-4 border-t border-[#27446E]">
                   {founder.portfolioUrl ? (
                     <a
@@ -1188,7 +1196,6 @@ export default function App() {
       <section id="audit" className="py-20 bg-[#0E1C30] border-t border-[#27446E]/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-10 items-start">
-            {/* Left Audit Promise */}
             <div className="lg:col-span-5 space-y-5">
               <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#DFB874]">
                 COMPLIMENTARY 48-HOUR PRACTICE AUDIT
@@ -1231,7 +1238,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Lead Capture Form Card */}
             <div className="lg:col-span-7">
               <div className="rounded-3xl bg-[#172D4D] border border-[#27446E] p-6 sm:p-8 shadow-2xl">
                 {auditSubmitted ? (
@@ -1243,12 +1249,13 @@ export default function App() {
                       RCM Audit Request Received
                     </h3>
                     <p className="text-sm text-[#C5C9D3] max-w-md mx-auto leading-relaxed">
-                      Thank you, <strong className="text-[#F4F1EA]">{auditForm.fullName}</strong>!
+                      Thank you,{' '}
+                      <strong className="text-[#F4F1EA]">{auditForm.fullName}</strong>!
                       Jayson Abrio and our Co-Founder team have logged your request for{' '}
                       <strong className="text-[#DFB874]">{auditForm.clinicName}</strong>{' '}
                       ({auditForm.preferredPlan}) and will reach out to{' '}
-                      <strong className="text-[#F4F1EA]">{auditForm.workEmail}</strong> within
-                      4 US business hours.
+                      <strong className="text-[#F4F1EA]">{auditForm.workEmail}</strong>{' '}
+                      within 4 US business hours.
                     </p>
                     <button
                       type="button"
@@ -1443,7 +1450,6 @@ export default function App() {
               isModalVisible ? 'scale-100 translate-y-0' : 'scale-95 translate-y-3'
             }`}
           >
-            {/* Top Modal Bar: Co-Founder Counter + Prev/Next + Close Button */}
             <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#27446E]">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0B1626] border border-[#B58A45]/45 text-[11px] font-mono text-[#DFB874]">
                 <ShieldCheck className="w-3.5 h-3.5" />
@@ -1483,7 +1489,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Executive Header: Large Cleanly Fitted Rounded-2xl Portrait + Credentials */}
             <div className="flex flex-col sm:flex-row sm:items-center gap-5">
               <FounderAvatar
                 founder={selectedFounder}
@@ -1507,17 +1512,20 @@ export default function App() {
               </div>
             </div>
 
-            {/* Extended Executive Bio */}
-            <div className="rounded-2xl bg-[#0E1C30] border border-[#27446E] p-4 sm:p-5 space-y-2">
+            <div className="rounded-2xl bg-[#0E1C30] border border-[#27446E] p-4 sm:p-5 space-y-2.5">
               <div className="text-[11px] font-mono uppercase tracking-widest text-[#DFB874]">
                 US HEALTHCARE TRACK RECORD
               </div>
               <p className="text-sm text-[#F4F1EA]/90 leading-relaxed">
                 {selectedFounder.extendedBio}
               </p>
+              {selectedFounder.signatureEdge && (
+                <div className="pt-2 border-t border-[#27446E]/80 text-xs text-[#DFB874] font-medium">
+                  Signature Impact: {selectedFounder.signatureEdge}
+                </div>
+              )}
             </div>
 
-            {/* Core RCM Specialties Pill Tags */}
             <div className="space-y-2.5">
               <div className="text-[11px] font-mono uppercase tracking-widest text-[#9AA6B8]">
                 CORE RCM SPECIALTIES
@@ -1534,7 +1542,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Key Operational Responsibilities */}
             <div className="space-y-2.5">
               <div className="text-[11px] font-mono uppercase tracking-widest text-[#9AA6B8]">
                 KEY OPERATIONAL RESPONSIBILITIES FOR CLIENT CLINICS
@@ -1552,7 +1559,6 @@ export default function App() {
               </ul>
             </div>
 
-            {/* Modal Action Footer */}
             <div className="pt-4 border-t border-[#27446E] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
               {selectedFounder.portfolioUrl ? (
                 <a
