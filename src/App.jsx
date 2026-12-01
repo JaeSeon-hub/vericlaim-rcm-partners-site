@@ -134,7 +134,7 @@ const CO_FOUNDERS = [
       'Leads internal VeriClaim specialist certification so every pod member meets US payer compliance standards.',
       'Eliminates front-end CO-197 / CO-27 eligibility & authorization rejections prior to date of service.',
     ],
-    portfolioUrl: 'https://pamela-capia-rcm.vercel.app',
+    portfolioUrl: 'https://pamela-capia-rcm.netlify.app/',
     portfolioLabel: "View Pamela's Executive Portfolio",
   },
   {
