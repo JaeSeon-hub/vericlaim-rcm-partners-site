@@ -86,7 +86,6 @@ const CO_FOUNDERS = [
     firstName: 'Jayson',
     name: 'Jayson Abrio',
     initials: 'JA',
-    // Uses your real StackBlitz/Vercel `/team/jayson.jpg` first, falling back cleanly in preview
     image: '/team/jayson.jpg',
     fallbackPortrait: createExecutivePortraitDataUri('JA', '#10233E', '#2A2317'),
     role: 'Co-Founder • Business Lead & Client Relations',
@@ -281,7 +280,7 @@ const PRICING_PLANS = [
     price: '$1,850',
     unit: '/ month flat retainer',
     subtitle: 'Ideal for solo practitioners & growing specialty clinics needing dedicated daily coverage.',
-    featured: false,
+    badgeLabel: 'SELECTED POD',
     features: [
       '1 Dedicated Full-Time Senior RCM Specialist (160 hrs/mo)',
       'Cross-trained backup coverage (Zero sick-day gaps)',
@@ -297,7 +296,7 @@ const PRICING_PLANS = [
     price: '$3,400',
     unit: '/ month • 2 Specialists + QA Lead',
     subtitle: 'Complete pre-visit to payment-posting operations led directly by our Co-Founder team.',
-    featured: true,
+    badgeLabel: 'RECOMMENDED POD',
     features: [
       '2 Dedicated Specialists (Front-End VOB/Auth + Back-End Claims/AR)',
       '98.4%+ Clean Claim scrubbing & daily electronic submission',
@@ -313,7 +312,7 @@ const PRICING_PLANS = [
     price: 'Custom',
     unit: '/ multi-seat pod architecture',
     subtitle: 'Scalable white-label back-office pods for multi-location groups & US medical billing companies.',
-    featured: false,
+    badgeLabel: 'SELECTED POD',
     features: [
       'Custom 3–10+ specialist pod with dedicated Team Lead',
       'Legacy 90–180+ day AR cleanup & EHR migration support',
@@ -330,7 +329,11 @@ const PRICING_PLANS = [
  * Prevents white corner bleed, preserves forehead/top-of-head framing (`object-top`),
  * and automatically falls back if `/team/*.jpg` is unavailable in preview environments.
  */
-function FounderAvatar({ founder, sizeClass = 'w-16 h-16 rounded-2xl', borderClass = 'border-2 border-[#B58A45]/45' }) {
+function FounderAvatar({
+  founder,
+  sizeClass = 'w-16 h-16 rounded-2xl',
+  borderClass = 'border-2 border-[#B58A45]/45',
+}) {
   const [imgFailed, setImgFailed] = useState(false);
   const activeSrc = !imgFailed && founder.image ? founder.image : founder.fallbackPortrait;
 
@@ -355,6 +358,9 @@ function FounderAvatar({ founder, sizeClass = 'w-16 h-16 rounded-2xl', borderCla
 }
 
 export default function App() {
+  // Active selected pricing pod index (defaults to 1 = middle Full-Cycle Clinic RCM Pod)
+  const [selectedPodIndex, setSelectedPodIndex] = useState(1);
+
   // Active Co-Founder index for the interactive popup modal (null = closed)
   const [selectedFounderIndex, setSelectedFounderIndex] = useState(null);
   const [isModalVisible, setIsModalVisible] = useState(false);
@@ -367,7 +373,7 @@ export default function App() {
     workEmail: '',
     ehrSystem: '',
     monthlyVolume: '500 – 2,000 Claims / Mo',
-    preferredPlan: 'Full-Cycle Clinic RCM Pod ($3,400/mo)',
+    preferredPlan: 'Full-Cycle Clinic RCM Pod ($3,400)',
     notes: '',
   });
   const [auditSubmitted, setAuditSubmitted] = useState(false);
@@ -843,7 +849,7 @@ export default function App() {
       </section>
 
       {/* =====================================================================
-          TRANSPARENT MONTHLY RETAINER PRICING PLANS
+          TRANSPARENT MONTHLY RETAINER PRICING PLANS (INTERACTIVE SELECTION)
           ===================================================================== */}
       <section id="pricing" className="py-20 bg-[#0B1626] border-t border-[#27446E]/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -857,75 +863,94 @@ export default function App() {
             <p className="text-sm sm:text-base text-[#C5C9D3] mt-3">
               Traditional US billing agencies take 6%–8% of your collections. Our flat
               monthly specialist retainers save clinics up to 68% vs. in-house payroll
-              taxes, benefits, and turnover.
+              taxes, benefits, and turnover. Click any pod to compare or select.
             </p>
           </div>
 
           <div className="grid lg:grid-cols-3 gap-6 items-stretch">
-            {PRICING_PLANS.map((plan) => (
-              <div
-                key={plan.name}
-                className={`rounded-2xl bg-[#172D4D] p-7 flex flex-col justify-between space-y-6 transition-all duration-200 hover:-translate-y-1 ${
-                  plan.featured
-                    ? 'border-2 border-[#B58A45] shadow-2xl shadow-[#B58A45]/15 relative'
-                    : 'border border-[#27446E] hover:border-[#B58A45]/60 shadow-lg shadow-black/30'
-                }`}
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`font-mono text-[11px] uppercase tracking-wider font-semibold ${
-                        plan.featured ? 'text-[#DFB874]' : 'text-[#9AA6B8]'
-                      }`}
-                    >
-                      {plan.tier}
-                    </span>
-                    {plan.featured && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#B58A45] text-[#0B1626] font-mono text-[10px] font-extrabold uppercase">
-                        RECOMMENDED
-                      </span>
-                    )}
-                  </div>
+            {PRICING_PLANS.map((plan, idx) => {
+              const isSelected = selectedPodIndex === idx;
 
-                  <h3 className="text-xl font-bold text-[#F4F1EA]">{plan.name}</h3>
-
-                  <div className="flex items-baseline gap-1.5">
-                    <span
-                      className={`text-3xl sm:text-4xl font-extrabold ${
-                        plan.featured ? 'text-[#DFB874]' : 'text-[#F4F1EA]'
-                      }`}
-                    >
-                      {plan.price}
-                    </span>
-                    <span className="text-xs text-[#9AA6B8]">{plan.unit}</span>
-                  </div>
-
-                  <p className="text-sm text-[#C5C9D3] leading-relaxed">{plan.subtitle}</p>
-
-                  <ul className="space-y-2.5 pt-4 border-t border-[#27446E] text-sm text-[#C5C9D3]">
-                    {plan.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-[#DFB874] shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToAuditWithContext(`${plan.name} (${plan.price})`)}
-                  className={`w-full py-3.5 px-5 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${
-                    plan.featured
-                      ? 'bg-[#B58A45] hover:bg-[#C89B52] text-[#0B1626] shadow-lg shadow-[#B58A45]/20'
-                      : 'bg-[#0B1626] hover:bg-[#0E1C30] text-[#F4F1EA] border border-[#27446E] hover:border-[#B58A45]'
+              return (
+                <div
+                  key={plan.name}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelectedPodIndex(idx)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setSelectedPodIndex(idx);
+                    }
+                  }}
+                  className={`rounded-2xl bg-[#172D4D] p-7 flex flex-col justify-between space-y-6 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#B58A45] ${
+                    isSelected
+                      ? 'border-2 border-[#B58A45] shadow-2xl shadow-[#B58A45]/15 -translate-y-1'
+                      : 'border border-[#27446E] hover:border-[#B58A45]/60 shadow-lg shadow-black/30 hover:-translate-y-0.5'
                   }`}
                 >
-                  <span>{plan.ctaLabel}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            ))}
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`font-mono text-[11px] uppercase tracking-wider font-semibold ${
+                          isSelected ? 'text-[#DFB874]' : 'text-[#9AA6B8]'
+                        }`}
+                      >
+                        {plan.tier}
+                      </span>
+                      {isSelected && (
+                        <span className="px-2.5 py-0.5 rounded-full bg-[#B58A45] text-[#0B1626] font-mono text-[10px] font-extrabold uppercase shrink-0">
+                          {plan.badgeLabel}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 className="text-xl font-bold text-[#F4F1EA]">{plan.name}</h3>
+
+                    <div className="flex items-baseline gap-1.5 flex-wrap">
+                      <span
+                        className={`text-3xl sm:text-4xl font-extrabold ${
+                          isSelected ? 'text-[#DFB874]' : 'text-[#F4F1EA]'
+                        }`}
+                      >
+                        {plan.price}
+                      </span>
+                      <span className="text-xs text-[#9AA6B8]">{plan.unit}</span>
+                    </div>
+
+                    <p className="text-sm text-[#C5C9D3] leading-relaxed">
+                      {plan.subtitle}
+                    </p>
+
+                    <ul className="space-y-2.5 pt-4 border-t border-[#27446E] text-sm text-[#C5C9D3]">
+                      {plan.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-[#DFB874] shrink-0 mt-0.5" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedPodIndex(idx);
+                      scrollToAuditWithContext(`${plan.name} (${plan.price})`);
+                    }}
+                    className={`w-full py-3.5 px-5 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                      isSelected
+                        ? 'bg-[#B58A45] hover:bg-[#C89B52] text-[#0B1626] shadow-lg shadow-[#B58A45]/20'
+                        : 'bg-[#0B1626] hover:bg-[#0E1C30] text-[#F4F1EA] border border-[#27446E] hover:border-[#B58A45]'
+                    }`}
+                  >
+                    <span>{plan.ctaLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -1020,9 +1045,6 @@ export default function App() {
 
       {/* =====================================================================
           FIVE CO-FOUNDERS LEADERSHIP & INTERACTIVE POPUP CARDS
-          Upgrades:
-           - Cleanly fitted `w-16 h-16 rounded-2xl overflow-hidden` photo frames
-           - Clicking ANY card opens the large animated Executive Profile Modal
           ===================================================================== */}
       <section id="founders" className="py-20 bg-[#0B1626] border-t border-[#27446E]/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1403,8 +1425,6 @@ export default function App() {
 
       {/* =====================================================================
           ANIMATED CO-FOUNDER EXECUTIVE POPUP MODAL
-          - Opens from ANY Hero Founding Team tab OR Leadership Card
-          - Supports ESC key, backdrop click, and Prev/Next Co-Founder arrows
           ===================================================================== */}
       {selectedFounder && (
         <div
