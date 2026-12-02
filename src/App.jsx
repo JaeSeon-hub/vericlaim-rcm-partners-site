@@ -44,10 +44,7 @@ const COMPANY = {
   email: 'partnerships@vericlaimrcm.com',
 };
 
-// Replace with your live Web3Forms access key once created
 const WEB3FORMS_ACCESS_KEY = '2fba53a0-49df-49e0-a7cc-168ce669088e';
-
-// Live Cal.com discovery & audit booking link
 const CALENDAR_BOOKING_URL = 'https://cal.com/vericlaim-partners/rcm-audit';
 
 const createExecutivePortraitDataUri = (initials, suitColor, bgAccent) => {
@@ -611,25 +608,26 @@ export default function App() {
       </header>
 
       {/* =====================================================================
-          HERO SECTION + PAMELA PEEKING + INTERACTIVE CO-FOUNDERS STRIP
+          HERO SECTION + TRANSPARENT PAMELA PEEKING + CO-FOUNDERS STRIP
           ===================================================================== */}
       <section
         id="top"
-        className="relative pt-10 pb-16 lg:pt-14 lg:pb-22 overflow-hidden"
+        className="relative pt-10 pb-16 lg:pt-14 lg:pb-20 overflow-hidden"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 78% 20%, rgba(181, 138, 69, 0.16), transparent 48%), radial-gradient(circle at 15% 10%, rgba(23, 45, 77, 0.8), transparent 45%)',
+            'radial-gradient(circle at 75% 35%, rgba(56, 189, 248, 0.14), transparent 50%), radial-gradient(circle at 15% 10%, rgba(23, 45, 77, 0.85), transparent 45%)',
         }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-0 items-center relative">
+            {/* Left Side: Hero Headline & Metrics */}
+            <div className="lg:col-span-6 lg:pr-8 space-y-5 relative z-10">
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#172D4D] border border-[#B58A45]/50 text-[11px] font-mono uppercase tracking-wider text-[#DFB874]">
                 <span className="w-2 h-2 rounded-full bg-[#DFB874] animate-pulse" />
                 <span>NOW ONBOARDING US CLINICS &amp; BILLING PARTNERS</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.08] text-[#F4F1EA]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[48px] font-extrabold tracking-tight leading-[1.08] text-[#F4F1EA]">
                 Accelerating US{' '}
                 <span className="italic font-serif font-normal text-[#DFB874] whitespace-nowrap">
                   Revenue Cycles
@@ -637,7 +635,7 @@ export default function App() {
                 with Veteran RCM Pods.
               </h1>
 
-              <p className="text-base sm:text-[17px] leading-relaxed text-[#C5C9D3] max-w-2xl">
+              <p className="text-base sm:text-[17px] leading-relaxed text-[#C5C9D3] max-w-xl">
                 Co-founded by{' '}
                 <strong className="text-[#F4F1EA] font-semibold">
                   five veteran US healthcare RCM specialists
@@ -668,7 +666,7 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-5 border-t border-[#27446E]/80 max-w-xl">
+              <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-5 border-t border-[#27446E]/80 max-w-lg">
                 <div>
                   <div className="text-2xl sm:text-3xl font-extrabold text-[#DFB874]">
                     25+ Yrs
@@ -703,46 +701,30 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Column: Pamela Peeking Photo (Seamless Navy & Cyan Backdrop) */}
-            <div className="lg:col-span-5 relative w-full h-[430px] sm:h-[490px] flex items-center justify-center overflow-hidden rounded-3xl border border-[#27446E] bg-gradient-to-br from-[#172D4D] via-[#13294B] to-[#0B1626] shadow-2xl group">
-              {/* Ambient Healthcare Cyan & Gold Aura Behind Pamela */}
+            {/* Right Side: Larger Transparent Pamela Cutout */}
+            <div className="lg:col-span-6 relative h-[520px] sm:h-[600px] flex items-end justify-start overflow-visible">
+              {/* Soft Radial Glow Behind Pamela */}
               <div
                 className="absolute inset-0 pointer-events-none"
                 style={{
                   backgroundImage:
-                    'radial-gradient(circle at 65% 42%, rgba(56, 189, 248, 0.34), transparent 58%), radial-gradient(circle at 82% 78%, rgba(223, 184, 116, 0.18), transparent 50%)',
+                    'radial-gradient(circle at 55% 48%, rgba(181, 138, 69, 0.16), transparent 65%)',
                 }}
               />
 
-              {/* Subtle Clinical Grid Pattern */}
-              <div
-                className="absolute inset-0 opacity-20 pointer-events-none"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(to right, rgba(56, 189, 248, 0.25) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.25) 1px, transparent 1px)',
-                  backgroundSize: '36px 36px',
-                }}
-              />
-
-              {/* Glowing Cyan Divider Edge that Pamela Grips */}
-              <div className="absolute left-0 top-0 bottom-0 w-[4px] bg-gradient-to-b from-cyan-300 via-sky-400 to-blue-600 shadow-[0_0_20px_#38bdf8] z-20" />
-
-              {/* Pamela's Image (mix-blend-multiply removes the white background cleanly) */}
+              {/* Full-Head Transparent Cutout — Hands Reach Right Toward the Headline */}
               <img
                 src="/team/pamela-hero-peek.jpg"
                 alt="Co-Founder Pamela Capia"
-                className="relative z-10 w-[124%] max-w-none h-full object-cover object-[86%_top] mix-blend-multiply contrast-105 pointer-events-none transition-transform duration-300 group-hover:scale-[1.02]"
+                className="relative z-30 h-[96%] sm:h-[98%] w-auto max-w-none object-contain object-left-bottom -ml-6 sm:-ml-12 drop-shadow-[0_24px_40px_rgba(0,0,0,0.7)] pointer-events-none select-none"
               />
-
-              {/* Subtle Bottom Fade to Anchor into Navy Canvas */}
-              <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0B1626] via-[#0B1626]/60 to-transparent z-20 pointer-events-none" />
             </div>
-          </div>
-
-          {/* =================================================================
+              </div>
+    
+              {/* =================================================================
               HERO INTERACTIVE FOUNDING TEAM BAR
               ================================================================= */}
-          <div className="mt-14 rounded-2xl bg-[#172D4D]/95 border border-[#27446E] p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4 shadow-xl">
+          <div className="mt-10 rounded-2xl bg-[#172D4D]/95 border border-[#27446E] p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4 shadow-xl relative z-20">
             <div className="shrink-0">
               <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-full bg-[#0B1626] border border-[#B58A45]/45 text-[#DFB874]">
                 <span>5 CO-FOUNDERS LEADERSHIP</span>
