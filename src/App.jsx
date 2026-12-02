@@ -707,99 +707,21 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Column: Balanced Executive Scorecard */}
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl bg-[#172D4D] border border-[#27446E] p-5 sm:p-6 shadow-2xl shadow-black/50 space-y-4">
-                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#27446E]">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#B58A45]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#DFB874]/70" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#27446E]" />
-                  </div>
-                  <span className="font-mono text-[11px] text-[#C5C9D3] truncate">
-                    rcm-operations-scorecard.live
-                  </span>
-                  <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-[#0B1626] border border-[#B58A45]/45 text-[#DFB874] font-semibold shrink-0">
-                    US TIMEZONE SYNC
-                  </span>
-                </div>
+            {/* Right Column: Pamela Peeking Photo */}
+<div className="lg:col-span-5 relative w-full h-[420px] sm:h-[480px] flex items-center justify-center overflow-hidden rounded-3xl border border-[#27446E] bg-[#0B1626] shadow-2xl group">
+  {/* Glowing Cyan Divider Edge */}
+  <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-cyan-400 via-sky-400 to-blue-600 shadow-[0_0_15px_#38bdf8] z-20" />
 
-                <div className="rounded-2xl bg-[#0E1C30] border border-[#27446E] p-4 space-y-3">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-[#C5C9D3]">
-                      First-Pass Claim Acceptance
-                    </span>
-                    <span className="font-mono font-bold text-[#DFB874]">
-                      +14.2% vs Avg
-                    </span>
-                  </div>
-                  <div className="w-full h-2.5 rounded-full bg-[#0B1626] overflow-hidden p-0.5 border border-[#27446E]/60">
-                    <div
-                      className="h-full rounded-full w-[95%]"
-                      style={{
-                        background:
-                          'linear-gradient(90deg, #8A652B 0%, #B58A45 55%, #DFB874 100%)',
-                      }}
-                    />
-                  </div>
+  {/* Pamela's Image (Auto-cropped to hide the white area on the left) */}
+  <img
+    src="/team/pamela-hero-peek.jpg"
+    alt="Co-Founder Pamela Capia"
+    className="absolute inset-y-0 -right-4 w-auto h-full max-w-none object-cover object-right pointer-events-none transition-transform duration-300 group-hover:scale-[1.02]"
+  />
 
-                  <div className="grid grid-cols-3 gap-2 pt-1">
-                    <div className="rounded-xl bg-[#172D4D] border border-[#27446E] p-2.5 text-center">
-                      <div className="text-xs sm:text-sm font-bold text-[#F4F1EA]">
-                        &lt; 24 hrs
-                      </div>
-                      <div className="text-[10px] text-[#9AA6B8] mt-0.5 leading-tight">
-                        VOB Turnaround
-                      </div>
-                    </div>
-                    <div className="rounded-xl bg-[#172D4D] border border-[#27446E] p-2.5 text-center">
-                      <div className="text-xs sm:text-sm font-bold text-[#DFB874]">
-                        Zero
-                      </div>
-                      <div className="text-[10px] text-[#9AA6B8] mt-0.5 leading-tight">
-                        Single-Point Failure
-                      </div>
-                    </div>
-                    <div className="rounded-xl bg-[#172D4D] border border-[#27446E] p-2.5 text-center">
-                      <div className="text-xs sm:text-sm font-bold text-[#F4F1EA]">
-                        30-Day
-                      </div>
-                      <div className="text-[10px] text-[#9AA6B8] mt-0.5 leading-tight">
-                        Flexible Pilot
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3.5">
-                  <div className="rounded-2xl bg-[#0E1C30] border border-[#B58A45]/45 p-4">
-                    <div className="text-2xl sm:text-3xl font-extrabold text-[#DFB874]">
-                      98.4%
-                    </div>
-                    <div className="text-xs font-bold text-[#F4F1EA] mt-1">
-                      Clean Claim Rate
-                    </div>
-                    <p className="text-[11px] text-[#9AA6B8] mt-1 leading-relaxed">
-                      Pre-submission modifier &amp; CARC/payer scrubbing
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl bg-[#0E1C30] border border-[#27446E] p-4 flex flex-col justify-between">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-lg bg-[#172D4D] border border-[#B58A45]/45 flex items-center justify-center text-[#DFB874] shrink-0">
-                        <ShieldCheck className="w-4 h-4" />
-                      </div>
-                      <div className="text-xs font-bold text-[#F4F1EA] leading-tight">
-                        HIPAA &amp; BAA Ready
-                      </div>
-                    </div>
-                    <p className="text-[11px] text-[#9AA6B8] mt-2 leading-relaxed">
-                      Zero local PHI downloads, encrypted VDI &amp; full audit logs
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
+  {/* Subtle bottom fade to blend with site navy */}
+  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1626]/70 via-transparent to-transparent pointer-events-none" />
+</div>
           </div>
 
           {/* =================================================================
@@ -852,7 +774,26 @@ export default function App() {
           </div>
         </div>
       </section>
+{/* Pod Performance & SLA Snapshot */}
+<section className="py-14 border-b border-[#27446E]/50">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid lg:grid-cols-12 gap-8 items-center">
+      <div className="lg:col-span-5 space-y-4">
+        <span className="font-mono text-[11px] font-bold text-[#DFB874] uppercase tracking-widest block">
+          Operational Excellence
+        </span>
+        <h2 className="text-3xl font-extrabold text-white tracking-tight">
+          Pod Performance &amp; SLA Snapshot
+        </h2>
+        <p className="text-[#C5C9D3] text-sm leading-relaxed">
+          Every active veteran RCM pod operates within strictly audited SLAs, zero single-point failure redundancy, and full HIPAA compliance.
+        </p>
+      </div>
 
+      {/* PASTE YOUR CUT SCORECARD HERE */}
+    </div>
+  </div>
+</section>
       {/* =====================================================================
           END-TO-END RCM SERVICES GRID (6 CORE SERVICES)
           ===================================================================== */}
