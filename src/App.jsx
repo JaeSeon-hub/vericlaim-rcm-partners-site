@@ -621,7 +621,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-0 items-center relative">
             {/* Left Side: Hero Headline & Metrics */}
-            <div className="lg:col-span-6 lg:pr-8 space-y-5 relative z-10">
+            <div className="lg:col-span-7 lg:pr-6 space-y-5 relative z-10">
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#172D4D] border border-[#B58A45]/50 text-[11px] font-mono uppercase tracking-wider text-[#DFB874]">
                 <span className="w-2 h-2 rounded-full bg-[#DFB874] animate-pulse" />
                 <span>NOW ONBOARDING US CLINICS &amp; BILLING PARTNERS</span>
@@ -702,7 +702,7 @@ export default function App() {
             </div>
 
             {/* Right Side: Larger Transparent Pamela Cutout */}
-            <div className="lg:col-span-6 relative h-[520px] sm:h-[600px] flex items-end justify-start overflow-visible">
+            <div className="lg:col-span-5 relative h-[520px] sm:h-[600px] flex items-end justify-start overflow-visible">
               {/* Soft Radial Glow Behind Pamela */}
               <div
                 className="absolute inset-0 pointer-events-none"
