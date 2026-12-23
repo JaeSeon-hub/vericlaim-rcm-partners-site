@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 env:
@@ -31,6 +31,7 @@ jobs:
         run: |
           FAILED=0
           REPORT="/tmp/webops-report.md"
+          REPORT_TIME="$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
           echo "### RemitCraft Web Ops Report ($(date -u '+%Y-%m-%d %H:%M UTC'))" > "$REPORT"
           echo "" >> "$REPORT"
 
@@ -42,42 +43,56 @@ jobs:
           fi
           if [ "$HTTP_CODE" -ge 200 ] && [ "$HTTP_CODE" -lt 400 ]; then
             echo "- [PASS] **Scout — Live Site:** HTTP $HTTP_CODE in ${RESP_TIME}s (\`$SITE_URL\`)" >> "$REPORT"
+            LIVE_STATUS="PASS"
           else
             echo "- [FAIL] **Scout — Live Site:** HTTP $HTTP_CODE (\`$SITE_URL\`)" >> "$REPORT"
+            LIVE_STATUS="FAIL"
             FAILED=1
           fi
 
-          # 2. SCOUT: SSL certificate expiry (covers what UptimeRobot Free skips)
+          # 2. SCOUT: SSL certificate expiry
           HOST=$(echo "$SITE_URL" | sed -E 's|^https?://([^/]+).*|\1|')
           EXPIRY_DATE=$(echo | openssl s_client -servername "$HOST" -connect "$HOST:443" 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2 || true)
+          SSL_DAYS_LEFT=""
           if [ -n "$EXPIRY_DATE" ] && EXPIRY_EPOCH=$(date -d "$EXPIRY_DATE" +%s 2>/dev/null); then
-            DAYS_LEFT=$(( (EXPIRY_EPOCH - $(date +%s)) / 86400 ))
-            if [ "$DAYS_LEFT" -lt 14 ]; then
-              echo "- [FAIL] **Scout — SSL Expiry:** Only **$DAYS_LEFT days** left (expires $EXPIRY_DATE)" >> "$REPORT"
+            SSL_DAYS_LEFT=$(( (EXPIRY_EPOCH - $(date +%s)) / 86400 ))
+            if [ "$SSL_DAYS_LEFT" -lt 14 ]; then
+              echo "- [FAIL] **Scout — SSL Expiry:** Only **$SSL_DAYS_LEFT days** left (expires $EXPIRY_DATE)" >> "$REPORT"
+              SSL_STATUS="FAIL"
               FAILED=1
             else
-              echo "- [PASS] **Scout — SSL Expiry:** $DAYS_LEFT days remaining" >> "$REPORT"
+              echo "- [PASS] **Scout — SSL Expiry:** $SSL_DAYS_LEFT days remaining" >> "$REPORT"
+              SSL_STATUS="PASS"
             fi
           else
             echo "- [WARN] **Scout — SSL Check:** Could not read TLS certificate for \`$HOST\`" >> "$REPORT"
+            SSL_STATUS="WARN"
           fi
 
           # 3. TRACE: Brand-leak scan (served HTML + React source files)
           if grep -qi "vericlaim" /tmp/live.html; then
             echo "- [WARN] **Trace — Served HTML Brand Check:** \`vericlaim\` still appears in served \`index.html\`" >> "$REPORT"
+            HTML_BRAND_STATUS="WARN"
           else
             echo "- [PASS] **Trace — Served HTML Brand Check:** 0 \`vericlaim\` hits in served \`index.html\`" >> "$REPORT"
+            HTML_BRAND_STATUS="PASS"
           fi
 
           REPO_HITS=$({ grep -rni "vericlaim" index.html src/ 2>/dev/null || true; } | wc -l | tr -d ' ')
           if [ "$REPO_HITS" -gt 0 ]; then
             echo "- [FAIL] **Trace — Source Brand Check:** Found $REPO_HITS leftover \`vericlaim\` hit(s) in \`index.html\` / \`src/\`" >> "$REPORT"
+            SRC_BRAND_STATUS="FAIL"
             FAILED=1
           else
             echo "- [PASS] **Trace — Source Brand Check:** 0 leftover \`vericlaim\` hits in \`index.html\` / \`src/\`" >> "$REPORT"
+            SRC_BRAND_STATUS="PASS"
           fi
 
           # 4. TRACE: Key external links (Cal.com + co-founder portfolios)
+          CAL_CODE="000"; CAL_STATUS="FAIL"
+          JAYSON_CODE="000"; JAYSON_STATUS="FAIL"
+          PAMELA_CODE="000"; PAMELA_STATUS="FAIL"
+
           for NAME_URL in \
             "Cal.com Booking|$CAL_URL" \
             "Jayson Portfolio|$JAYSON_PORTFOLIO" \
@@ -91,24 +106,147 @@ jobs:
             fi
             if [ "$CODE" -eq 404 ] || [ "$CODE" -eq 410 ] || [ "$CODE" -ge 500 ] || [ "$CODE" -eq 000 ]; then
               echo "- [FAIL] **Trace — $LABEL:** HTTP $CODE (\`$URL\`)" >> "$REPORT"
+              ITEM_STATUS="FAIL"
               FAILED=1
             elif [ "$CODE" -ge 400 ]; then
               echo "- [WARN] **Trace — $LABEL:** HTTP $CODE (may be bot-blocking; check manually: \`$URL\`)" >> "$REPORT"
+              ITEM_STATUS="WARN"
             else
               echo "- [PASS] **Trace — $LABEL:** HTTP $CODE" >> "$REPORT"
+              ITEM_STATUS="PASS"
             fi
+
+            case "$LABEL" in
+              "Cal.com Booking") CAL_CODE="$CODE"; CAL_STATUS="$ITEM_STATUS" ;;
+              "Jayson Portfolio") JAYSON_CODE="$CODE"; JAYSON_STATUS="$ITEM_STATUS" ;;
+              "Pamela Portfolio") PAMELA_CODE="$CODE"; PAMELA_STATUS="$ITEM_STATUS" ;;
+            esac
           done
 
           # 5. TRACE: Vite production build verification
           if npm ci --no-audit --no-fund && npm run build; then
             echo "- [PASS] **Trace — Vite Build:** \`npm run build\` succeeded cleanly" >> "$REPORT"
+            BUILD_STATUS="PASS"
           else
             echo "- [FAIL] **Trace — Vite Build:** Build failed (check Actions log)" >> "$REPORT"
+            BUILD_STATUS="FAIL"
             FAILED=1
           fi
 
+          # 6. Build Zero-PHI status.json telemetry for 3D RemitCraft HQ
+          export REPORT_TIME SITE_URL HTTP_CODE RESP_TIME SSL_DAYS_LEFT
+          export LIVE_STATUS SSL_STATUS HTML_BRAND_STATUS SRC_BRAND_STATUS REPO_HITS
+          export CAL_CODE CAL_STATUS JAYSON_CODE JAYSON_STATUS PAMELA_CODE PAMELA_STATUS BUILD_STATUS
+          export RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+
+          node -e '
+            const fs = require("fs");
+            const checks = [
+              {
+                id: "live_site",
+                agent: "Scout",
+                label: "Live Site",
+                status: process.env.LIVE_STATUS,
+                detail: "HTTP " + process.env.HTTP_CODE + " in " + process.env.RESP_TIME + "s"
+              },
+              {
+                id: "ssl_expiry",
+                agent: "Scout",
+                label: "SSL Expiry",
+                status: process.env.SSL_STATUS,
+                detail: process.env.SSL_DAYS_LEFT ? process.env.SSL_DAYS_LEFT + " days remaining" : "Unable to read certificate"
+              },
+              {
+                id: "html_brand",
+                agent: "Trace",
+                label: "Served HTML Brand Check",
+                status: process.env.HTML_BRAND_STATUS,
+                detail: process.env.HTML_BRAND_STATUS === "PASS" ? "0 vericlaim hits" : "vericlaim found in served HTML"
+              },
+              {
+                id: "source_brand",
+                agent: "Trace",
+                label: "Source Brand Check",
+                status: process.env.SRC_BRAND_STATUS,
+                detail: process.env.REPO_HITS + " leftover hit(s) in index.html / src/"
+              },
+              {
+                id: "cal_booking",
+                agent: "Trace",
+                label: "Cal.com Booking",
+                status: process.env.CAL_STATUS,
+                detail: "HTTP " + process.env.CAL_CODE
+              },
+              {
+                id: "jayson_portfolio",
+                agent: "Trace",
+                label: "Jayson Portfolio",
+                status: process.env.JAYSON_STATUS,
+                detail: "HTTP " + process.env.JAYSON_CODE
+              },
+              {
+                id: "pamela_portfolio",
+                agent: "Trace",
+                label: "Pamela Portfolio",
+                status: process.env.PAMELA_STATUS,
+                detail: "HTTP " + process.env.PAMELA_CODE
+              },
+              {
+                id: "vite_build",
+                agent: "Trace",
+                label: "Vite Build",
+                status: process.env.BUILD_STATUS,
+                detail: process.env.BUILD_STATUS === "PASS" ? "npm run build succeeded" : "Build failed"
+              }
+            ];
+
+            const passed = checks.filter((c) => c.status === "PASS").length;
+            const warned = checks.filter((c) => c.status === "WARN").length;
+            const failed = checks.filter((c) => c.status === "FAIL").length;
+            const overall = failed > 0 ? "RED" : warned > 0 ? "YELLOW" : "GREEN";
+
+            const payload = {
+              updatedAt: process.env.REPORT_TIME,
+              status: overall,
+              siteUrl: process.env.SITE_URL,
+              runUrl: process.env.RUN_URL,
+              summary: { passed, warned, failed, total: checks.length },
+              metrics: {
+                httpCode: Number(process.env.HTTP_CODE) || 0,
+                responseTimeSeconds: Number(process.env.RESP_TIME) || null,
+                sslDaysLeft: process.env.SSL_DAYS_LEFT ? Number(process.env.SSL_DAYS_LEFT) : null,
+                calHttpCode: Number(process.env.CAL_CODE) || 0,
+                brandLeaks: Number(process.env.REPO_HITS) || 0,
+                buildPassed: process.env.BUILD_STATUS === "PASS"
+              },
+              checks
+            };
+
+            fs.writeFileSync("/tmp/status.json", JSON.stringify(payload, null, 2) + "\n");
+          '
+
           cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
           echo "failed=$FAILED" >> "$GITHUB_OUTPUT"
+
+      - name: Publish status.json to webops-status branch
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f /tmp/status.json ]; then
+            echo "No /tmp/status.json generated; skipping publish."
+            exit 0
+          fi
+          rm -rf /tmp/status-repo
+          mkdir -p /tmp/status-repo
+          cp /tmp/status.json /tmp/status-repo/status.json
+          cd /tmp/status-repo
+          git init -b webops-status
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json
+          git commit -m "chore(web-ops): update live status.json"
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" webops-status
 
       - name: Alert or Auto-Close GitHub Issue
         if: always()
