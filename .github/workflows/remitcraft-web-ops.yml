@@ -1,0 +1,165 @@
+name: RemitCraft Web Ops Monitor
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Runs daily at 01:00 UTC (9:00 AM Philippine Time)
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  # Update this one line whenever you rename Vercel or move to Cloudflare Pages / .com
+  SITE_URL: https://vericlaim-partners.vercel.app
+  CAL_URL: https://cal.com/remitcraft-partners/rcm-audit
+  JAYSON_PORTFOLIO: https://jayson-abrio-rcm.vercel.app
+  PAMELA_PORTFOLIO: https://pamela-capia-rcm.netlify.app
+
+jobs:
+  web-ops-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Scout & Trace — Uptime, SSL, Links, Brand & Build Checks
+        id: checks
+        run: |
+          FAILED=0
+          REPORT="/tmp/webops-report.md"
+          echo "### RemitCraft Web Ops Report ($(date -u '+%Y-%m-%d %H:%M UTC'))" > "$REPORT"
+          echo "" >> "$REPORT"
+
+          # 1. SCOUT: Live site HTTP status & response time
+          HTTP_CODE="000"
+          RESP_TIME="timeout"
+          if METRICS=$(curl -sS -L -o /tmp/live.html -w "%{http_code} %{time_total}" --max-time 20 "$SITE_URL"); then
+            read -r HTTP_CODE RESP_TIME <<< "$METRICS"
+          fi
+          if [ "$HTTP_CODE" -ge 200 ] && [ "$HTTP_CODE" -lt 400 ]; then
+            echo "- [PASS] **Scout — Live Site:** HTTP $HTTP_CODE in ${RESP_TIME}s (\`$SITE_URL\`)" >> "$REPORT"
+          else
+            echo "- [FAIL] **Scout — Live Site:** HTTP $HTTP_CODE (\`$SITE_URL\`)" >> "$REPORT"
+            FAILED=1
+          fi
+
+          # 2. SCOUT: SSL certificate expiry (covers what UptimeRobot Free skips)
+          HOST=$(echo "$SITE_URL" | sed -E 's|^https?://([^/]+).*|\1|')
+          EXPIRY_DATE=$(echo | openssl s_client -servername "$HOST" -connect "$HOST:443" 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2 || true)
+          if [ -n "$EXPIRY_DATE" ] && EXPIRY_EPOCH=$(date -d "$EXPIRY_DATE" +%s 2>/dev/null); then
+            DAYS_LEFT=$(( (EXPIRY_EPOCH - $(date +%s)) / 86400 ))
+            if [ "$DAYS_LEFT" -lt 14 ]; then
+              echo "- [FAIL] **Scout — SSL Expiry:** Only **$DAYS_LEFT days** left (expires $EXPIRY_DATE)" >> "$REPORT"
+              FAILED=1
+            else
+              echo "- [PASS] **Scout — SSL Expiry:** $DAYS_LEFT days remaining" >> "$REPORT"
+            fi
+          else
+            echo "- [WARN] **Scout — SSL Check:** Could not read TLS certificate for \`$HOST\`" >> "$REPORT"
+          fi
+
+          # 3. TRACE: Brand-leak scan (served HTML + React source files)
+          if grep -qi "vericlaim" /tmp/live.html; then
+            echo "- [WARN] **Trace — Served HTML Brand Check:** \`vericlaim\` still appears in served \`index.html\`" >> "$REPORT"
+          else
+            echo "- [PASS] **Trace — Served HTML Brand Check:** 0 \`vericlaim\` hits in served \`index.html\`" >> "$REPORT"
+          fi
+
+          REPO_HITS=$({ grep -rni "vericlaim" index.html src/ 2>/dev/null || true; } | wc -l | tr -d ' ')
+          if [ "$REPO_HITS" -gt 0 ]; then
+            echo "- [FAIL] **Trace — Source Brand Check:** Found $REPO_HITS leftover \`vericlaim\` hit(s) in \`index.html\` / \`src/\`" >> "$REPORT"
+            FAILED=1
+          else
+            echo "- [PASS] **Trace — Source Brand Check:** 0 leftover \`vericlaim\` hits in \`index.html\` / \`src/\`" >> "$REPORT"
+          fi
+
+          # 4. TRACE: Key external links (Cal.com + co-founder portfolios)
+          for NAME_URL in \
+            "Cal.com Booking|$CAL_URL" \
+            "Jayson Portfolio|$JAYSON_PORTFOLIO" \
+            "Pamela Portfolio|$PAMELA_PORTFOLIO"
+          do
+            LABEL="${NAME_URL%%|*}"
+            URL="${NAME_URL#*|}"
+            CODE="000"
+            if OUT=$(curl -sS -L -A "Mozilla/5.0" -o /dev/null -w "%{http_code}" --max-time 15 "$URL"); then
+              CODE="$OUT"
+            fi
+            if [ "$CODE" -eq 404 ] || [ "$CODE" -eq 410 ] || [ "$CODE" -ge 500 ] || [ "$CODE" -eq 000 ]; then
+              echo "- [FAIL] **Trace — $LABEL:** HTTP $CODE (\`$URL\`)" >> "$REPORT"
+              FAILED=1
+            elif [ "$CODE" -ge 400 ]; then
+              echo "- [WARN] **Trace — $LABEL:** HTTP $CODE (may be bot-blocking; check manually: \`$URL\`)" >> "$REPORT"
+            else
+              echo "- [PASS] **Trace — $LABEL:** HTTP $CODE" >> "$REPORT"
+            fi
+          done
+
+          # 5. TRACE: Vite production build verification
+          if npm ci --no-audit --no-fund && npm run build; then
+            echo "- [PASS] **Trace — Vite Build:** \`npm run build\` succeeded cleanly" >> "$REPORT"
+          else
+            echo "- [FAIL] **Trace — Vite Build:** Build failed (check Actions log)" >> "$REPORT"
+            FAILED=1
+          fi
+
+          cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+          echo "failed=$FAILED" >> "$GITHUB_OUTPUT"
+
+      - name: Alert or Auto-Close GitHub Issue
+        if: always()
+        uses: actions/github-script@v9
+        env:
+          CHECK_FAILED: ${{ steps.checks.outputs.failed }}
+        with:
+          script: |
+            const fs = require('fs');
+            const title = '[Web Ops Alert] RemitCraft Site Check Failed';
+            const report = fs.existsSync('/tmp/webops-report.md')
+              ? fs.readFileSync('/tmp/webops-report.md', 'utf8')
+              : 'Workflow exited before writing a report. Check the Actions run log.';
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const body = `${report}\n\n[Inspect full Actions run](${runUrl})\n\n_Paste this report into **@remitcraft-web-ops** in Gemini for prioritized fixes._`;
+
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+            });
+            const existing = issues.find((i) => !i.pull_request && i.title === title);
+            const isFailed = process.env.CHECK_FAILED !== '0';
+
+            if (isFailed) {
+              if (existing) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: existing.number,
+                  body,
+                });
+              } else {
+                await github.rest.issues.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title,
+                  body,
+                });
+              }
+            } else if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body: `Resolved — latest check passed cleanly!\n\n${body}`,
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                state: 'closed',
+              });
+            }
