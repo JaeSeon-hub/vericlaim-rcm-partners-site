@@ -29,7 +29,7 @@ import {
 
 /**
  * ============================================================================
- * VERICLAIM RCM PARTNERS — EXECUTIVE CONFIGURATION & CO-FOUNDER DATA
+ * REMITCRAFT PARTNERS — EXECUTIVE CONFIGURATION & CO-FOUNDER DATA
  * Palette (60/30/10):
  *  - 60% Deep Navy Canvas: #0B1626 (Page), #0E1C30 (Section), #172D4D (Cards)
  *  - 30% Soft Ivory Text:  #F4F1EA (Headings), #C5C9D3 / #9AA6B8 (Muted Copy)
@@ -38,14 +38,15 @@ import {
  */
 
 const COMPANY = {
-  name: 'VeriClaim',
-  subname: 'RCM PARTNERS',
+  name: 'RemitCraft',
+  subname: 'PARTNERS',
   tagline: 'US Healthcare Medical Billing & Revenue Cycle Operations',
-  email: 'partnerships@vericlaimrcm.com',
+  // Swap to your active free Gmail until remitcraftpartners.com is purchased
+  email: 'partnerships@remitcraftpartners.com',
 };
 
 const WEB3FORMS_ACCESS_KEY = '2fba53a0-49df-49e0-a7cc-168ce669088e';
-const CALENDAR_BOOKING_URL = 'https://cal.com/vericlaim-partners/rcm-audit';
+const CALENDAR_BOOKING_URL = 'https://cal.com/remitcraft-partners/rcm-audit';
 
 const createExecutivePortraitDataUri = (initials, suitColor, bgAccent) => {
   const svg = `
@@ -88,7 +89,7 @@ const CO_FOUNDERS = [
     shortBio:
       'Team Lead & SME across US Healthcare Provider RCM, end-to-end claims ownership, client onboarding, and account strategy.',
     extendedBio:
-      'Jayson leads clinic partnerships, SLA governance, and end-to-end revenue cycle strategy for VeriClaim RCM Partners. With over 6 years of hands-on US healthcare provider RCM leadership, he bridges clinical front-desk teams and back-office billing pods to eliminate claim bottlenecks, shorten Days in AR, and deliver transparent executive reporting.',
+      'Jayson leads clinic partnerships, SLA governance, and end-to-end revenue cycle strategy for RemitCraft Partners. With over 6 years of hands-on US healthcare provider RCM leadership, he bridges clinical front-desk teams and back-office billing pods to eliminate claim bottlenecks, shorten Days in AR, and deliver transparent executive reporting.',
     specialties: [
       'End-to-End RCM Strategy',
       'US Clinic Onboarding & SLAs',
@@ -118,7 +119,7 @@ const CO_FOUNDERS = [
     shortBio:
       'Former Optum internal trainer & senior medical biller specializing in eligibility verification, prior auths, and specialist onboarding.',
     extendedBio:
-      'Pamela brings more than 14 years of deep US payer, Optum PBM, and provider medical billing expertise. As VeriClaim’s Eligibility & Training Lead, she designs front-end verification protocols and trains every specialist to catch coordination-of-benefits, deductible, and prior authorization issues 48–72 hours before the patient arrives.',
+      'Pamela brings more than 14 years of deep US payer, Optum PBM, and provider medical billing expertise. As RemitCraft’s Eligibility & Training Lead, she designs front-end verification protocols and trains every specialist to catch coordination-of-benefits, deductible, and prior authorization issues 48–72 hours before the patient arrives.',
     specialties: [
       'US Commercial & Medicare VOB',
       'Prior Authorization Mastery',
@@ -128,7 +129,7 @@ const CO_FOUNDERS = [
     ],
     responsibilities: [
       'Oversees all pre-visit insurance eligibility, benefits breakdowns, and complex prior authorization queues.',
-      'Leads internal VeriClaim specialist certification so every pod member meets US payer compliance standards.',
+      'Leads internal RemitCraft specialist certification so every pod member meets US payer compliance standards.',
       'Eliminates front-end CO-197 / CO-27 eligibility & authorization rejections prior to date of service.',
     ],
     portfolioUrl: 'https://pamela-capia-rcm.netlify.app/',
@@ -148,7 +149,7 @@ const CO_FOUNDERS = [
     shortBio:
       'Leads internal QA audits, complex claim escalations, SOP documentation, and first-pass accuracy controls across all client pods.',
     extendedBio:
-      'Jhan directs daily operational execution and rigorous Quality Assurance across all VeriClaim client pods. By instituting dual-layer claim audits, living SOP playbooks, and zero-single-point-of-failure cross-training, he ensures every US clinic enjoys uninterrupted daily billing continuity and 98.4%+ first-pass accuracy.',
+      'Jhan directs daily operational execution and rigorous Quality Assurance across all RemitCraft client pods. By instituting dual-layer claim audits, living SOP playbooks, and zero-single-point-of-failure cross-training, he ensures every US clinic enjoys uninterrupted daily billing continuity and 98.4%+ first-pass accuracy.',
     specialties: [
       'RCM Quality Assurance Audits',
       'Clinic-Specific SOP Playbooks',
@@ -208,7 +209,7 @@ const CO_FOUNDERS = [
     shortBio:
       'Drives first-time-right claim submission, denial root-cause appeals, and rapid payer follow-up to accelerate reimbursements.',
     extendedBio:
-      'Ray commands VeriClaim’s AR recovery and denial dispute desk. Specializing in CARC/RARC root-cause analysis, clinical medical-necessity appeal packets, and direct payer phone escalations, he systematically liquidates stalled 30/60/90/120+ day insurance receivables into collected clinic cash flow.',
+      'Ray commands RemitCraft’s AR recovery and denial dispute desk. Specializing in CARC/RARC root-cause analysis, clinical medical-necessity appeal packets, and direct payer phone escalations, he systematically liquidates stalled 30/60/90/120+ day insurance receivables into collected clinic cash flow.',
     specialties: [
       'CARC / RARC Root-Cause Appeals',
       '30 / 60 / 90+ Aging AR Recovery',
@@ -306,7 +307,7 @@ const PRICING_PLANS = [
       '98.4%+ Clean Claim scrubbing & daily electronic submission',
       'Full CARC/RARC denial appeals & 30/60/90+ AR recovery',
       'Daily 835 ERA / EOB payment posting & ledger reconciliation',
-      'Bi-weekly executive revenue review with VeriClaim Co-Founders',
+      'Bi-weekly executive revenue review with RemitCraft Co-Founders',
     ],
     ctaLabel: 'Schedule Free RCM Audit',
   },
@@ -465,7 +466,7 @@ export default function App() {
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `New VeriClaim RCM Audit: ${auditForm.clinicName}`,
+          subject: `New RemitCraft RCM Audit: ${auditForm.clinicName}`,
           from_name: `${COMPANY.name} ${COMPANY.subname} Web Audit`,
           contact_name: auditForm.fullName,
           clinic_or_agency: auditForm.clinicName,
@@ -517,7 +518,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           <a href="#top" className="flex items-center gap-3 group">
             <div className="w-11 h-11 rounded-full bg-[#172D4D] border-2 border-[#B58A45] flex items-center justify-center font-extrabold text-sm tracking-wider text-[#F4F1EA] shadow-md group-hover:bg-[#B58A45] group-hover:text-[#0B1626] transition-colors">
-              VC
+              RC
             </div>
             <div>
               <div className="text-lg font-extrabold tracking-tight text-[#F4F1EA] leading-none">
@@ -719,9 +720,9 @@ export default function App() {
                 className="relative z-30 h-[96%] sm:h-[98%] w-auto max-w-none object-contain object-left-bottom -ml-6 sm:-ml-12 drop-shadow-[0_24px_40px_rgba(0,0,0,0.7)] pointer-events-none select-none"
               />
             </div>
-              </div>
-    
-              {/* =================================================================
+          </div>
+
+          {/* =================================================================
               HERO INTERACTIVE FOUNDING TEAM BAR
               ================================================================= */}
           <div className="mt-10 rounded-2xl bg-[#172D4D]/95 border border-[#27446E] p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4 shadow-xl relative z-20">
@@ -1094,7 +1095,7 @@ export default function App() {
                 100% HIPAA Compliant &amp; BAA Protected Operations.
               </h2>
               <p className="text-sm sm:text-base text-[#C5C9D3] leading-relaxed">
-                Every VeriClaim specialist works strictly inside your clinic’s encrypted
+                Every RemitCraft specialist works strictly inside your clinic’s encrypted
                 EHR/VDI environment—never downloading or storing Protected Health
                 Information (PHI) on local drives.
               </p>
@@ -1280,8 +1281,8 @@ export default function App() {
                 </h3>
                 <p className="text-sm text-[#C5C9D3] leading-relaxed">
                   Unlike massive offshore call centers where your account is handed to
-                  untrained generalists, every VeriClaim clinic pod is directly audited and
-                  supervised by our five founding partners.
+                  untrained generalists, every RemitCraft clinic pod is directly audited
+                  and supervised by our five founding partners.
                 </p>
               </div>
               <button
@@ -1522,6 +1523,16 @@ export default function App() {
                       />
                     </div>
 
+                    <div className="flex items-start gap-2.5 rounded-xl bg-[#0B1626] border border-[#B58A45]/50 px-3.5 py-2.5 text-xs text-[#C5C9D3] leading-relaxed">
+                      <Lock className="w-4 h-4 text-[#DFB874] shrink-0 mt-0.5" />
+                      <p>
+                        <strong className="text-[#DFB874]">Important:</strong> Please do{' '}
+                        <strong className="text-[#F4F1EA]">not</strong> submit patient
+                        names, dates of birth, member IDs, claim numbers, or any Protected
+                        Health Information (PHI) through this form.
+                      </p>
+                    </div>
+
                     {auditError && (
                       <div
                         role="alert"
@@ -1559,7 +1570,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-full bg-[#172D4D] border border-[#B58A45] flex items-center justify-center font-extrabold text-[11px] text-[#F4F1EA]">
-              VC
+              RC
             </div>
             <div>
               <span className="font-bold text-[#F4F1EA]">
