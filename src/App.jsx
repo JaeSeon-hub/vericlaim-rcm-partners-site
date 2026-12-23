@@ -667,9 +667,9 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-5 border-t border-[#27446E]/80 max-w-lg">
+              <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-5 border-t border-[#27446E]/80 max-w-xl">
                 <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-[#DFB874]">
+                  <div className="text-base sm:text-2xl lg:text-[26px] font-extrabold text-[#DFB874] whitespace-nowrap">
                     25+ Yrs
                   </div>
                   <div className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#9AA6B8] mt-1">
@@ -677,7 +677,7 @@ export default function App() {
                   </div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-[#F4F1EA]">
+                  <div className="text-base sm:text-2xl lg:text-[26px] font-extrabold text-[#F4F1EA] whitespace-nowrap">
                     Up to 68%
                   </div>
                   <div className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#9AA6B8] mt-1">
@@ -685,7 +685,7 @@ export default function App() {
                   </div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-[#DFB874]">
+                  <div className="text-base sm:text-2xl lg:text-[26px] font-extrabold text-[#DFB874] whitespace-nowrap">
                     100% BAA
                   </div>
                   <div className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#9AA6B8] mt-1">
@@ -725,26 +725,37 @@ export default function App() {
           {/* =================================================================
               HERO INTERACTIVE FOUNDING TEAM BAR
               ================================================================= */}
-          <div className="mt-10 rounded-2xl bg-[#172D4D]/95 border border-[#27446E] p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4 shadow-xl relative z-20">
-            <div className="shrink-0">
-              <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-full bg-[#0B1626] border border-[#B58A45]/45 text-[#DFB874]">
-                <span>5 CO-FOUNDERS LEADERSHIP</span>
+          <div className="mt-10 rounded-2xl bg-[#172D4D]/95 border border-[#27446E] p-4 sm:p-5 space-y-4 shadow-xl relative z-20">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[#27446E]/70">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.18em] px-2.5 py-0.5 rounded-full bg-[#0B1626] border border-[#B58A45]/45 text-[#DFB874]">
+                  <span>5 CO-FOUNDERS LEADERSHIP</span>
+                </div>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 mt-1">
+                  <h2 className="text-sm sm:text-base font-bold text-[#F4F1EA]">
+                    {COMPANY.name} Founding Team
+                  </h2>
+                  <p className="text-[11px] text-[#9AA6B8]">
+                    Click any co-founder to inspect credentials
+                  </p>
+                </div>
               </div>
-              <h2 className="text-sm sm:text-base font-bold text-[#F4F1EA] mt-1">
-                {COMPANY.name} Founding Team
-              </h2>
-              <p className="text-[11px] text-[#9AA6B8]">
-                Click any co-founder to inspect credentials
-              </p>
+
+              <a
+                href="#founders"
+                className="px-4 py-2 rounded-xl bg-[#B58A45]/15 hover:bg-[#B58A45] text-[#DFB874] hover:text-[#0B1626] border border-[#B58A45]/50 text-xs font-bold text-center transition-all shrink-0 self-start sm:self-auto"
+              >
+                View All Profiles →
+              </a>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 flex-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
               {CO_FOUNDERS.map((founder, idx) => (
                 <button
                   key={founder.id}
                   type="button"
                   onClick={() => openFounderModal(idx)}
-                  className="group text-left flex items-center gap-2.5 rounded-xl border border-[#27446E] hover:border-[#B58A45] bg-[#0B1626]/90 hover:bg-[#0E1C30] px-3 py-2 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer shadow-sm"
+                  className="group text-left flex items-center gap-3 rounded-xl border border-[#27446E] hover:border-[#B58A45] bg-[#0B1626]/90 hover:bg-[#0E1C30] px-3.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer shadow-sm"
                 >
                   <FounderAvatar
                     founder={founder}
@@ -752,23 +763,16 @@ export default function App() {
                     borderClass="border border-[#B58A45]/50 group-hover:border-[#DFB874]"
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-bold text-[#F4F1EA] group-hover:text-[#DFB874] truncate transition-colors">
+                    <div className="text-xs font-bold text-[#F4F1EA] group-hover:text-[#DFB874] leading-tight transition-colors">
                       {founder.name}
                     </div>
-                    <div className="text-[10px] text-[#9AA6B8] truncate">
+                    <div className="text-[11px] text-[#9AA6B8] leading-tight mt-0.5">
                       {founder.shortRole}
                     </div>
                   </div>
                 </button>
               ))}
             </div>
-
-            <a
-              href="#founders"
-              className="px-4 py-2.5 rounded-xl bg-[#B58A45]/15 hover:bg-[#B58A45] text-[#DFB874] hover:text-[#0B1626] border border-[#B58A45]/50 text-xs font-bold text-center transition-all shrink-0"
-            >
-              View All Profiles →
-            </a>
           </div>
         </div>
       </section>
