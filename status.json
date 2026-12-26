@@ -1,0 +1,78 @@
+{
+  "updatedAt": "2026-12-26T06:49:33Z",
+  "status": "GREEN",
+  "siteUrl": "https://vericlaim-partners.vercel.app",
+  "runUrl": "https://github.com/JaeSeon-hub/vericlaim-rcm-partners-site/actions/runs/51911477554",
+  "summary": {
+    "passed": 8,
+    "warned": 0,
+    "failed": 0,
+    "total": 8
+  },
+  "metrics": {
+    "httpCode": 200,
+    "responseTimeSeconds": 0.15239,
+    "sslDaysLeft": 34,
+    "calHttpCode": 200,
+    "brandLeaks": 0,
+    "buildPassed": true
+  },
+  "checks": [
+    {
+      "id": "live_site",
+      "agent": "Scout",
+      "label": "Live Site",
+      "status": "PASS",
+      "detail": "HTTP 200 in 0.152390s"
+    },
+    {
+      "id": "ssl_expiry",
+      "agent": "Scout",
+      "label": "SSL Expiry",
+      "status": "PASS",
+      "detail": "34 days remaining"
+    },
+    {
+      "id": "html_brand",
+      "agent": "Trace",
+      "label": "Served HTML Brand Check",
+      "status": "PASS",
+      "detail": "0 vericlaim hits"
+    },
+    {
+      "id": "source_brand",
+      "agent": "Trace",
+      "label": "Source Brand Check",
+      "status": "PASS",
+      "detail": "0 leftover hit(s) in index.html / src/"
+    },
+    {
+      "id": "cal_booking",
+      "agent": "Trace",
+      "label": "Cal.com Booking",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "jayson_portfolio",
+      "agent": "Trace",
+      "label": "Jayson Portfolio",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "pamela_portfolio",
+      "agent": "Trace",
+      "label": "Pamela Portfolio",
+      "status": "PASS",
+      "detail": "HTTP 200"
+    },
+    {
+      "id": "vite_build",
+      "agent": "Trace",
+      "label": "Vite Build",
+      "status": "PASS",
+      "detail": "npm run build succeeded"
+    }
+  ]
+}
